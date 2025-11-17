@@ -1,0 +1,205 @@
+.hero-custom {
+  position: relative;
+  height: 80vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: black;
+  flex-direction: column;
+  animation: fadeInUp 1s ease-out; /* animazione fade-in */
+  /* flex-grow per spingere il contenuto a occupare lo spazio tra badge e bottone */
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, #000000, #1a1a1a, #000000);
+  opacity: 0.35; /* meno scuro */
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+/*BADGE*/
+.hero-badge {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid #39FF14;
+  background-color: rgba(57, 255, 20, 0.1);
+  color: #39FF14;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  z-index: 10;
+  margin-bottom: 16px;  /* Distanza tra badge e titolo */
+  
+  /* Allineamento badge */
+  margin-left: 0;
+  margin-right: auto;  /* Per allineare a sinistra */
+  text-align: left;   /* Allinea il testo a sinistra */
+  opacity: 0;
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/*TITOLO E SOTTOTITOLO*/
+.hero-title-gradient {
+  font-size: 3rem;
+  font-weight: bold;
+  color: white;
+  text-align: right; 
+  margin-bottom: 24px;
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  color: #cccccc;
+  max-width: 700px;
+  margin-left: 0;
+  text-align: right;
+}
+
+/* Stile per il bottone */
+.hero-btn-modern {
+  display: inline-block;
+  padding: 14px 32px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: black;
+  background: linear-gradient(to right, #39FF14, #f3f7f7);
+  border: none;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: box-shadow 0.3s ease, transform 0.2s ease, background 0.3s ease;
+  z-index: 10;
+}
+
+/* Effetto hover per il bottone */
+.hero-btn-modern:hover {
+  box-shadow: 0 0 20px rgba(57, 255, 20, 0.4);
+  transform: translateY(-2px);
+  background: linear-gradient(to right, #39FF14, #00FF7F);
+}
+
+/* IMMAGINE*/
+.hero-img-container {
+  position: relative;
+  transform: translateX(-10%) rotate(-5deg) scale(1.2); /* Aggiunto scale */
+  transition: transform 0.5s ease-in-out;
+}
+
+.hero-img-container:hover {
+  transform: translateX(-12%) rotate(-6deg) scale(1.4); /* Zoom e inclinazione al passaggio del mouse */
+}
+
+.hero-img-container img {
+  filter: blur(0px); /* Nessun blur di default */
+  transition: filter 0.3s ease-in-out;  /* Animazione fluida */
+}
+
+@media (max-width: 576px) {
+  .hero-title-gradient {
+    font-size: 2rem; /* Riduci ulteriormente su schermi molto piccoli */
+  }
+  .hero-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .hero-btn-container {
+    width: auto;
+    margin: 0 auto; /* Centra il bottone */
+    text-align: center;
+  }
+
+  .hero-btn-modern {
+    padding: 12px 24px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-title-gradient {
+    font-size: 2.5rem;  /* Riduci la dimensione del titolo sui dispositivi più piccoli */
+    text-align: center; /* Centra il titolo su schermi piccoli */
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    text-align: center; /* Centra il sottotitolo su dispositivi piccoli */
+  }
+
+.hero-badge {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    top: 0;
+  }
+
+  .hero-btn-container {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-btn-modern {
+    padding: 12px 24px;
+    font-size: 1rem;
+  }
+
+    .hero-img-container {
+    transform: translateX(0) rotate(0deg); /* Rimuovi inclinazione su schermi piccoli */
+  }
+
+  .hero-img-container:hover {
+    transform: scale(1.05); /* Zoom meno invasivo sui dispositivi mobili */
+  }
+}
+
+
+/* Schermi medi (min-width: 992px) */
+@media (min-width: 992px) {
+  .hero-btn-modern {
+    padding: 16px 40px;
+    font-size: 1.2rem;
+  }
+
+}

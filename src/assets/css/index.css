@@ -1,0 +1,455 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* SCROLLBAR VERTICALE */
+/* Per Chrome, Edge, Safari */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0 !important;
+  overflow-y: scroll;
+  background-color: #f8f9fa;
+  /* Assicura scroll verticale sempre abilitato */
+}
+
+/* Per Chrome e Safari */
+body::-webkit-scrollbar {
+  width: 0;
+  background: transparent;
+}
+
+/* Per Firefox */
+body {
+  scrollbar-width: none;
+  /* nasconde la scrollbar */
+  -ms-overflow-style: none;
+  /* per vecchi IE/Edge */
+}
+
+/* ------------------*/
+
+/* NAVBAR */
+.custom-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  backdrop-filter: blur(10px);
+  background-color: rgba(0, 0, 0, 0.8);
+  /* border-bottom: 1px solid #1f1f1f; */
+  height: 80px;
+  display: flex;
+  align-items: center;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-right: 0px;
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+/* .navbar-brand .gradient-text {
+  font-size: 1.2rem;
+  font-weight: bold;
+  background: linear-gradient(90deg, #94FB01, #f3f7f7);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-decoration: none;
+} */
+
+.navbar-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 64px;
+  /* <<< importante: stesso height della navbar */
+  margin-bottom: 0;
+}
+
+.navbar-links .nav-link,
+.navbar-links .icon-link {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 0 8px;
+  font-size: 1rem;
+  color: white;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.header-logo {
+  height: 5rem;
+  max-width: 140px;
+  width: auto;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 0.25rem;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.7));
+}
+
+/* Wishlist: neon red */
+.icon-link.wishlist-icon:hover {
+  color: #ff0000;
+}
+
+/* Cart: neon cyan */
+.icon-link.cart-icon:hover {
+  color: #39ff14;
+}
+
+/* link */
+.nav-link:hover {
+  color: #39ff14;
+}
+
+.all-img {
+  height: 150px;
+  width: 150px;
+}
+
+/* BORDO sotto link attivo (desktop e mobile) */
+.active-link {
+  position: relative;
+}
+
+.active-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: #94fb01;
+  border-radius: 2px;
+  transition: all 0.3s ease-in-out;
+}
+
+/* SEARCHBAR (centrata) */
+/* Wrapper per padding e animazione */
+.searchbar-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* Searchbar input */
+.searchbar-input {
+  max-width: 75%;
+  padding: 8px 8px;
+  border-radius: 20px;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  outline: none;
+  backdrop-filter: blur(5px);
+  box-shadow: inset 0 0 5px rgba(255, 255, 255, 0.1);
+}
+
+/* Effetto al focus */
+.searchbar-input.expanded {
+  background-color: rgba(0, 0, 0, 0.6);
+  padding: 10px 20px;
+  font-size: 1.05rem;
+  box-shadow: 0 0 5px #39ff14, 0 0 10px #39ff14;
+}
+
+/* Placeholder visibile */
+.searchbar-input::placeholder {
+  color: #ccc;
+}
+
+.my-btn-search {
+  border-radius: 18px;
+}
+
+@media (max-width: 768px) {
+  .header-logo {
+    height: 3.2rem;
+    max-width: 100px;
+  }
+
+  /* .navbar-brand .gradient-text {
+    display: none;
+  } */
+
+  .navbar-collapse {
+    background-color: rgba(0, 0, 0, 0.8);
+    padding: 1rem;
+    position: absolute;
+    /* posizione assoluta per ancorare sotto navbar */
+    top: 80px;
+    /* subito sotto la navbar alta 80px */
+    right: 10px;
+    /* vicino al bordo destro (hamburger) */
+    left: auto;
+    /* no espansione a sinistra */
+    width: 150px;
+    /* larghezza compatta */
+    border-radius: 8px;
+    z-index: 999;
+    /* sopra tutto */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+    transition: all 0.3s ease-in-out;
+
+    padding-bottom: 30px;
+    /* spazio in basso per bottone */
+  }
+
+  .navbar-collapse.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .navbar-links {
+    flex-direction: column !important;
+    align-items: flex-end;
+    gap: 1rem;
+    height: auto;
+  }
+
+  .navbar-links .nav-link,
+  .navbar-links .icon-link {
+    height: auto;
+    padding: 0.5rem 0;
+    width: 100%;
+    font-size: 0.95rem;
+  }
+
+  /* Bottone chiusura */
+  .close-btn {
+    position: absolute;
+    bottom: -20px;
+    /* sporge fuori dal menu */
+    left: 50%;
+    /* centrato orizzontalmente */
+    transform: translateX(-50%);
+    width: 45px;
+    height: 45px;
+    background-color: #ff0000;
+    border-radius: 50%;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    z-index: 1000;
+    /* sopra il menu */
+  }
+
+  .close-btn:hover {
+    background-color: #cc0000;
+  }
+
+  /* Nascondi il testo gradient-text nel brand */
+  /* .navbar-brand .gradient-text {
+    display: none;
+  } */
+
+  .active-link::after {
+    bottom: -10px;
+    height: 2px;
+    opacity: 0.8;
+  }
+
+  /* Rendi la searchbar più piccola e compatta */
+  .searchbar-container {
+    flex-grow: 1;
+    /* mantiene flessibilità */
+    max-width: 200px;
+    /* limite larghezza */
+    margin: 0 10px;
+    /* piccolo margine per distanziare */
+  }
+
+  .searchbar-input {
+    padding: 6px 10px;
+    /* meno padding */
+    font-size: 0.85rem;
+    /* testo più piccolo */
+    border-radius: 15px;
+    /* più piccola e arrotondata */
+  }
+
+  /* Assicura che la navbar sia flex e allinea gli elementi */
+  .custom-navbar {
+    justify-content: space-between;
+  }
+}
+.my-btn-count {
+  width: 30px;
+  height: 26px;
+  font-size: 14px;
+}
+
+/* ----------- DETAILPAGE ------------ */
+
+.text-title {
+  color: #212529;
+  /* nero */
+  font-size: 2.5rem;
+}
+
+.text-price {
+  font-size: 1rem;
+  color: #495057;
+  /* grigio scuro */
+  font-weight: 600;
+}
+
+.detail-label {
+  color: #6c757d;
+  /* grigio chiaro */
+  font-weight: 500;
+}
+
+.thumbs-scroll {
+  max-height: 600px;
+  /* più alta */
+  overflow-y: auto;
+  scrollbar-width: none;
+  width: 100%;
+  /* compatta in larghezza */
+}
+
+.thumbs-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.thumb-img {
+  cursor: pointer;
+  object-fit: contain;
+  /* cambia da cover a contain */
+  height: 120px;
+  /* puoi regolare queste dimensioni */
+  width: 100%;
+  border-radius: 8px;
+  transition: transform 0.2s ease;
+  background-color: #f8f9fa;
+  /* colore neutro per sfondo */
+  padding: 5px;
+}
+
+.thumb-img:hover {
+  transform: scale(1.05);
+}
+
+.main-img {
+  border-radius: 10px;
+  max-height: 600px;
+  /* aumentata */
+  width: 100%;
+  object-fit: contain;
+  /* oppure 'cover' se preferisci riempire */
+  background-color: #f8f9fa;
+  padding: 10px;
+}
+
+.related-title {
+  font-size: 2rem;
+  color: #39ff14;
+  border-bottom: 2px solid #bfff00;
+  padding-bottom: 0.5rem;
+}
+
+/* Dropdown error */
+select.border-danger {
+  border-color: #ff0019 !important;
+  box-shadow: 0 0 0 0.15rem rgba(220, 53, 69, 0.25);
+}
+
+/* CORRELATI */
+.latest-title {
+  color: #212529;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  border-left: 6px solid #96fc02;
+  padding-left: 2rem;
+  margin-bottom: 1.5rem;
+  margin-left: 3rem;
+}
+
+.latest-subtitle {
+  font-size: 1rem;
+  color: #6c757d;
+  padding-left: 1rem;
+  margin-bottom: 3rem;
+  font-style: italic;
+  user-select: none;
+  margin-left: 5rem;
+}
+
+.related-list {
+  background-color: #f8f9fa;
+  padding: 3rem 1rem 2rem 1rem;
+  overflow-x: auto;
+  margin-bottom: 2rem;
+}
+
+.related-list::-webkit-scrollbar {
+  height: 6px;
+}
+
+.related-list::-webkit-scrollbar-track {
+  background: #f8f9fa;
+  border-radius: 3px;
+}
+
+.related-list::-webkit-scrollbar-thumb {
+  background-color: #96fc02;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+  height: 4px;
+}
+
+.related-list::-webkit-scrollbar-thumb:hover {
+  height: 8px;
+  background-color: #96fc02;
+  cursor: pointer;
+}
+
+.related-list {
+  scrollbar-width: thin;
+  scrollbar-color: #96fc02 #f8f9fa;
+}
+/*BUTTON CATALOGPAGE*/
+.fixed-compare-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+@media (max-width: 468px) {
+  .searchbar-input.expanded {
+    background-color: rgba(0, 0, 0, 0.6);
+    padding: 0px 0px;
+    font-size: 0.9rem;
+    box-shadow: 0 0 5px #39ff14, 0 0 10px #39ff14;
+  }
+}

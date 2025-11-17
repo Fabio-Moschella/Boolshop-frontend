@@ -1,0 +1,45 @@
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(255 255 255 / 0.3);
+    backdrop-filter: blur(8px);
+    z-index: 1050;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-container {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    max-width: 900px;
+    width: 90%;
+    background-color: #c6c6c6;
+    z-index: 1060;
+}
+.relative{ position: relative}
+
+.cst-close-button{
+ position: absolute;
+  top: 6%;
+  left: 98%;
+  font-size: 1.5rem;
+  color: #4cfe2c;
+  height: 30px;
+  width: 30px;
+  transform: translate(-50%, -50%);}
+
+  @media screen and (max-width: 768px){
+  .cst-close-button{left:96%}
+
+
+  }
+  @media screen and (max-width: 468px){
+  .cst-close-button{left:94%}
+
+
+  }
